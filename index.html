@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tigritos Labs — Bots, Web Scraping & Automatización</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #09090b; color: #f4f4f5; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-zinc-950 font-black text-sm">TL</span>
+        <span>Tigritos <span class="text-amber-400">Labs</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#services" class="hover:text-white transition" data-i18n="nav_services">Servicios</a>
+        <a href="#demos" class="hover:text-white transition" data-i18n="nav_demos">Demos en vivo</a>
+        <a href="#contact" class="hover:text-white transition" data-i18n="nav_contact">Contacto</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700 transition">
+          EN / ES
+        </button>
+        <a href="#contact" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition" data-i18n="nav_hire">
+          Cotizar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-20 pb-16 px-4 sm:px-6">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/15 via-zinc-950 to-zinc-950 -z-10"></div>
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="hero_badge">Disponible para proyectos inmediatos · Entrega rápida</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+        <span data-i18n="hero_title_1">Automatización, Bots y Webs</span><br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500" data-i18n="hero_title_2">listas para producir dinero</span>
+      </h1>
+      <p class="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto mb-8" data-i18n="hero_sub">
+        Web Scraping en Python a Excel/CSV, Bots de Telegram & Discord, y Landing Pages / Catálogos con pedidos a WhatsApp. Código limpio, entrega en 24–72h.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#demos" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold transition shadow-lg shadow-amber-500/20" data-i18n="hero_cta_1">
+          Probar Demos Interactivos
+        </a>
+        <a href="#contact" class="px-6 py-3 rounded-xl glass hover:bg-zinc-800/80 text-white font-semibold transition" data-i18n="hero_cta_2">
+          Pedir Presupuesto
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2" data-i18n="srv_title">Servicios Principales</h2>
+      <p class="text-zinc-400 text-sm" data-i18n="srv_sub">Precios transparentes · Pagos por Binance (USDT) o PayPal</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-6 hover:border-amber-500/40 transition">
+        <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-2">Python · Playwright · Pandas</div>
+        <h3 class="text-xl font-bold mb-2" data-i18n="srv1_title">Web Scraping & Excel</h3>
+        <p class="text-zinc-400 text-sm mb-4" data-i18n="srv1_desc">Extracción de datos de directorios, tiendas, bienes raíces o APIs. Entrega en CSV/Excel limpio con filtros y tablas.</p>
+        <div class="text-2xl font-extrabold text-white">$20 <span class="text-xs font-normal text-zinc-400">USD+</span></div>
+      </div>
+      <div class="glass rounded-2xl p-6 hover:border-amber-500/40 transition">
+        <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-2">Telegram · Discord · Node/Python</div>
+        <h3 class="text-xl font-bold mb-2" data-i18n="srv2_title">Bots a Medida</h3>
+        <p class="text-zinc-400 text-sm mb-4" data-i18n="srv2_desc">Bots de gestión de canales VIP, tickets de soporte, alertas automáticas, moderación y tiendas dentro de Telegram/Discord.</p>
+        <div class="text-2xl font-extrabold text-white">$30 <span class="text-xs font-normal text-zinc-400">USD+</span></div>
+      </div>
+      <div class="glass rounded-2xl p-6 hover:border-amber-500/40 transition">
+        <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-2">HTML · Tailwind · React · Next.js</div>
+        <h3 class="text-xl font-bold mb-2" data-i18n="srv3_title">Webs & Catálogos WhatsApp</h3>
+        <p class="text-zinc-400 text-sm mb-4" data-i18n="srv3_desc">Landing pages rápidas, catálogos con carrito directo a WhatsApp y arreglos/optimización de sitios existentes.</p>
+        <div class="text-2xl font-extrabold text-white">$35 <span class="text-xs font-normal text-zinc-400">USD+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demos -->
+  <section id="demos" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2" data-i18n="demo_title">Demos Interactivos en Vivo</h2>
+      <p class="text-zinc-400 text-sm" data-i18n="demo_sub">Prueba aquí mismo cómo funcionan nuestras entregas reales</p>
+    </div>
+
+    <!-- Demo Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6">
+      <button onclick="showDemo('scraper')" id="tab-scraper" class="demo-tab px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-zinc-950 transition">1. Web Scraper → CSV</button>
+      <button onclick="showDemo('bot')" id="tab-bot" class="demo-tab px-4 py-2 rounded-xl text-sm font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">2. Bot Telegram VIP</button>
+      <button onclick="showDemo('catalog')" id="tab-catalog" class="demo-tab px-4 py-2 rounded-xl text-sm font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">3. Catálogo WhatsApp</button>
+    </div>
+
+    <!-- Demo 1: Scraper -->
+    <div id="demo-scraper" class="demo-panel glass rounded-2xl p-6">
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input id="scrapeUrl" type="text" value="https://directorio-ejemplo.com/negocios-lima" class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm mono text-zinc-200 focus:outline-none focus:border-amber-500" />
+        <button onclick="runScraperDemo()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition" data-i18n="btn_scrape">Extraer Datos</button>
+        <button onclick="downloadCSV()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition">Descargar .CSV</button>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-zinc-800">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-zinc-900/90 text-zinc-400 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3">Empresa</th>
+              <th class="px-4 py-3">Categoría</th>
+              <th class="px-4 py-3">Teléfono</th>
+              <th class="px-4 py-3">Rating</th>
+            </tr>
+          </thead>
+          <tbody id="scrapeTableBody" class="divide-y divide-zinc-800/70 bg-zinc-950/60">
+            <tr><td class="px-4 py-3 font-medium">Clínica Dental Sonrisa</td><td class="px-4 py-3 text-zinc-400">Odontología</td><td class="px-4 py-3 mono text-amber-300">+51 987 654 321</td><td class="px-4 py-3">4.9 ★</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Restaurante El Puerto</td><td class="px-4 py-3 text-zinc-400">Gastronomía</td><td class="px-4 py-3 mono text-amber-300">+51 912 345 678</td><td class="px-4 py-3">4.7 ★</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Taller Automotriz Sur</td><td class="px-4 py-3 text-zinc-400">Mecánica</td><td class="px-4 py-3 mono text-amber-300">+51 945 112 233</td><td class="px-4 py-3">4.8 ★</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="scrapeStatus" class="text-xs text-emerald-400 mono mt-3">✓ Listo: 3 registros de muestra cargados. Haz clic en "Extraer Datos" o "Descargar .CSV".</p>
+    </div>
+
+    <!-- Demo 2: Telegram Bot -->
+    <div id="demo-bot" class="demo-panel hidden glass rounded-2xl p-6 max-w-2xl mx-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">🤖</div>
+          <div>
+            <div class="font-bold text-sm">@TigritosVIP_Bot</div>
+            <div class="text-xs text-emerald-400">en línea · simulación interactiva</div>
+          </div>
+        </div>
+      </div>
+      <div id="botChat" class="space-y-3 h-56 overflow-y-auto pr-2 mb-4 text-sm">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 max-w-[85%]">
+          👋 ¡Hola! Soy el bot automatizado de <b>Tigritos Labs</b>. Prueba los comandos de abajo para ver cómo gestiono suscripciones VIP y soporte.
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="botCmd('/start')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs mono text-amber-300">/start</button>
+        <button onclick="botCmd('/planes')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs mono text-amber-300">/planes</button>
+        <button onclick="botCmd('/pagar_usdt')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs mono text-amber-300">/pagar_usdt</button>
+        <button onclick="botCmd('/ticket')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs mono text-amber-300">/ticket</button>
+      </div>
+    </div>
+
+    <!-- Demo 3: WhatsApp Catalog -->
+    <div id="demo-catalog" class="demo-panel hidden glass rounded-2xl p-6">
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-amber-400 font-semibold mb-1">Hamburguesas</div>
+            <h4 class="font-bold">Burger Clásica Doble</h4>
+            <p class="text-xs text-zinc-400 mt-1">Doble carne, cheddar, papas artesanales.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4">
+            <span class="font-extrabold">$9.50</span>
+            <button onclick="addToCart('Burger Clásica Doble', 9.5)" class="px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">+ Agregar</button>
+          </div>
+        </div>
+        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-amber-400 font-semibold mb-1">Combos</div>
+            <h4 class="font-bold">Combo Familiar x4</h4>
+            <p class="text-xs text-zinc-400 mt-1">4 burgers + 2 papas grandes + gaseosa 1.5L.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4">
+            <span class="font-extrabold">$29.00</span>
+            <button onclick="addToCart('Combo Familiar x4', 29)" class="px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">+ Agregar</button>
+          </div>
+        </div>
+        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-amber-400 font-semibold mb-1">Bebidas</div>
+            <h4 class="font-bold">Limonada Frozen 1L</h4>
+            <p class="text-xs text-zinc-400 mt-1">Limón fresco con hierbabuena.</p>
+          </div>
+          <div class="flex items-center justify-between mt-4">
+            <span class="font-extrabold">$4.50</span>
+            <button onclick="addToCart('Limonada Frozen 1L', 4.5)" class="px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-zinc-400">Resumen del pedido:</div>
+          <div id="cartSummary" class="text-sm font-medium text-zinc-200 mt-0.5">Tu carrito está vacío. Agrega productos arriba.</div>
+        </div>
+        <button onclick="sendWhatsAppDemo()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition whitespace-nowrap">
+          Generar Pedido WhatsApp
+        </button>
+      </div>
+      <pre id="waPreview" class="hidden mt-3 p-3 rounded-xl bg-zinc-900 border border-emerald-500/30 text-xs mono text-emerald-300 whitespace-pre-wrap"></pre>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 px-4 sm:px-6 max-w-3xl mx-auto text-center">
+    <div class="glass rounded-3xl p-8 sm:p-10 border border-amber-500/20">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-3" data-i18n="cta_title">¿Tienes un proyecto o tarea urgente?</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mb-6" data-i18n="cta_sub">
+        Escríbenos con tu idea (aunque sea un borrador). Respondemos rápido con precio fijo y tiempo de entrega.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://github.com/luishc16188" target="_blank" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+          GitHub · @luishc16188
+        </a>
+      </div>
+      <p class="text-xs text-zinc-500 mt-6">Tigritos Labs © 2026 · Pagos aceptados: Binance (USDT) · PayPal · Saldo ForoBeta</p>
+    </div>
+  </section>
+
+  <script>
+    let lang = 'es';
+    const dict = {
+      es: {
+        nav_services: 'Servicios', nav_demos: 'Demos en vivo', nav_contact: 'Contacto', nav_hire: 'Cotizar',
+        hero_badge: 'Disponible para proyectos inmediatos · Entrega rápida',
+        hero_title_1: 'Automatización, Bots y Webs', hero_title_2: 'listas para producir dinero',
+        hero_sub: 'Web Scraping en Python a Excel/CSV, Bots de Telegram & Discord, y Landing Pages / Catálogos con pedidos a WhatsApp. Código limpio, entrega en 24–72h.',
+        hero_cta_1: 'Probar Demos Interactivos', hero_cta_2: 'Pedir Presupuesto',
+        srv_title: 'Servicios Principales', srv_sub: 'Precios transparentes · Pagos por Binance (USDT) o PayPal',
+        srv1_title: 'Web Scraping & Excel', srv1_desc: 'Extracción de datos de directorios, tiendas, bienes raíces o APIs. Entrega en CSV/Excel limpio con filtros y tablas.',
+        srv2_title: 'Bots a Medida', srv2_desc: 'Bots de gestión de canales VIP, tickets de soporte, alertas automáticas, moderación y tiendas dentro de Telegram/Discord.',
+        srv3_title: 'Webs & Catálogos WhatsApp', srv3_desc: 'Landing pages rápidas, catálogos con carrito directo a WhatsApp y arreglos/optimización de sitios existentes.',
+        demo_title: 'Demos Interactivos en Vivo', demo_sub: 'Prueba aquí mismo cómo funcionan nuestras entregas reales',
+        btn_scrape: 'Extraer Datos',
+        cta_title: '¿Tienes un proyecto o tarea urgente?',
+        cta_sub: 'Escríbenos con tu idea (aunque sea un borrador). Respondemos rápido con precio fijo y tiempo de entrega.'
+      },
+      en: {
+        nav_services: 'Services', nav_demos: 'Live Demos', nav_contact: 'Contact', nav_hire: 'Get a Quote',
+        hero_badge: 'Available for immediate tasks · Fast delivery',
+        hero_title_1: 'Automation, Bots & Web Apps', hero_title_2: 'built fast and clean',
+        hero_sub: 'Python Web Scraping to Excel/CSV, Telegram & Discord Bots, and fast Landing Pages / Web Tools. Clean code, 24–72h turnaround.',
+        hero_cta_1: 'Try Live Demos', hero_cta_2: 'Request Quote',
+        srv_title: 'Core Services', srv_sub: 'Transparent pricing · PayPal & Crypto (USDT) accepted',
+        srv1_title: 'Web Scraping & Excel', srv1_desc: 'Data extraction from directories, e-commerce, real estate or APIs. Delivered in clean CSV/Excel ready to filter.',
+        srv2_title: 'Custom Bots', srv2_desc: 'VIP channel management, support ticket bots, price/stock alerts, moderation & automation for Telegram/Discord.',
+        srv3_title: 'Websites & Fixes', srv3_desc: 'Fast landing pages, WhatsApp order catalogs, React/HTML fixes and custom micro-tools.',
+        demo_title: 'Interactive Live Demos', demo_sub: 'Test how our real deliverables work right in your browser',
+        btn_scrape: 'Scrape Data',
+        cta_title: 'Need a script, bot or website fast?',
+        cta_sub: 'Send a rough idea of what you need. Fast reply with fixed price and delivery time.'
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'es' ? 'en' : 'es';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    }
+
+    function showDemo(name) {
+      document.querySelectorAll('.demo-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('demo-' + name).classList.remove('hidden');
+      document.querySelectorAll('.demo-tab').forEach(t => {
+        t.classList.remove('bg-amber-500', 'text-zinc-950');
+        t.classList.add('bg-zinc-800', 'text-zinc-300');
+      });
+      const active = document.getElementById('tab-' + name);
+      active.classList.remove('bg-zinc-800', 'text-zinc-300');
+      active.classList.add('bg-amber-500', 'text-zinc-950');
+    }
+
+    let scrapedRows = [
+      ['Clínica Dental Sonrisa', 'Odontología', '+51 987 654 321', '4.9'],
+      ['Restaurante El Puerto', 'Gastronomía', '+51 912 345 678', '4.7'],
+      ['Taller Automotriz Sur', 'Mecánica', '+51 945 112 233', '4.8']
+    ];
+
+    function runScraperDemo() {
+      const status = document.getElementById('scrapeStatus');
+      status.textContent = '⏳ Ejecutando parser...';
+      setTimeout(() => {
+        scrapedRows.push(['Gimnasio IronFit', 'Fitness', '+51 998 221 004', '4.9']);
+        const tbody = document.getElementById('scrapeTableBody');
+        tbody.innerHTML = scrapedRows.map(r =>
+          `<tr><td class="px-4 py-3 font-medium">${r[0]}</td><td class="px-4 py-3 text-zinc-400">${r[1]}</td><td class="px-4 py-3 mono text-amber-300">${r[2]}</td><td class="px-4 py-3">${r[3]} ★</td></tr>`
+        ).join('');
+        status.textContent = `✓ Extracción completada: ${scrapedRows.length} registros listos para exportar a CSV.`;
+      }, 450);
+    }
+
+    function downloadCSV() {
+      const csv = 'Empresa,Categoria,Telefono,Rating\n' + scrapedRows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tigritos_labs_sample.csv';
+      a.click();
+    }
+
+    function botCmd(cmd) {
+      const chat = document.getElementById('botChat');
+      chat.innerHTML += `<div class="text-right"><span class="inline-block bg-amber-500/20 border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2 mono text-xs">${cmd}</span></div>`;
+      const replies = {
+        '/start': '🚀 Bienvenido al sistema VIP. Usa <b>/planes</b> para ver accesos o <b>/ticket</b> para soporte.',
+        '/planes': '💎 <b>Plan Mensual:</b> 15 USDT (acceso automático al canal privado por 30 días + renovación automática).',
+        '/pagar_usdt': '✅ Orden #4821 generada. Al confirmar el pago en USDT, el bot te enviará el enlace único de invitación al instante.',
+        '/ticket': '🎫 Ticket #109 abierto. Un agente responderá aquí mismo en menos de 5 minutos.'
+      };
+      setTimeout(() => {
+        chat.innerHTML += `<div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 max-w-[85%]">${replies[cmd]}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+      }, 200);
+    }
+
+    let cart = [];
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      const total = cart.reduce((s, i) => s + i.price, 0).toFixed(2);
+      document.getElementById('cartSummary').textContent = `${cart.length} producto(s) · Total: $${total} USD`;
+    }
+
+    function sendWhatsAppDemo() {
+      if (!cart.length) return;
+      const total = cart.reduce((s, i) => s + i.price, 0).toFixed(2);
+      const lines = cart.map(i => `• ${i.name} ($${i.price.toFixed(2)})`).join('\n');
+      const preview = document.getElementById('waPreview');
+      preview.textContent = `Hola! Quiero confirmar mi pedido:\n${lines}\n\nTotal: $${total} USD\nMétodo de pago: Yape / Plin / Tarjeta`;
+      preview.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
